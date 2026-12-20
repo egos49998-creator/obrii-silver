@@ -1,0 +1,107 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  pointer-events: auto;
+  --w: min(72vw, 620px);
+}
+.half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  background: var(--c-night);
+  will-change: transform;
+}
+.top { top: 0; }
+/* 1px overlap hides the seam between the halves */
+.bottom { bottom: 0; height: calc(50% + 1px); }
+.stage {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  background: radial-gradient(70% 55% at 50% 50%, var(--c-night-2) 0%, var(--c-night) 70%);
+}
+.top .stage { top: 0; }
+.bottom .stage { bottom: 0; }
+
+.svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: var(--w);
+  max-width: none;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+.track {
+  stroke: var(--c-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.fill {
+  /* --u = viewBox units per css px (set from JS), so the stroke stays ~1.25px at any size
+     (no vector-effect: it would break the dash maths) */
+  stroke-width: calc(var(--fsw, 1.25) * var(--u, 1));
+  stroke-linecap: round;
+}
+.glowPath {
+  stroke: var(--c-moon);
+  stroke-width: calc(3 * var(--u, 1));
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.moon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--w) * 0.9);
+  height: calc(var(--w) * 0.9);
+  margin: calc(var(--w) * -0.45) 0 0 calc(var(--w) * -0.45);
+  border-radius: 50%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--c-moon) 26%, transparent) 0%,
+    color-mix(in srgb, var(--c-moon) 12%, transparent) 38%,
+    color-mix(in srgb, var(--c-moon) 4%, transparent) 70%,
+    transparent 100%);
+  filter: blur(10px);
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+/* text sits on a box exactly as wide as the line (560/600 of the svg) */
+.meta {
+  position: absolute;
+  left: calc(50% - var(--w) * 0.4667);
+  top: 50%;
+  width: calc(var(--w) * 0.9333);
+}
+.brand {
+  position: absolute;
+  left: 0;
+  bottom: var(--s-3);
+  color: var(--c-silver-700);
+}
+.count {
+  position: absolute;
+  right: 0;
+  bottom: var(--s-2);
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: var(--t-h2);
+  line-height: 1;
+  color: var(--c-silver-100);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  letter-spacing: -0.02em;
+}
+.hint {
+  position: absolute;
+  left: 0;
+  top: var(--s-3);
+  white-space: nowrap;
+}

@@ -1,0 +1,29 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 999px;
+  height: 48px;
+  color: var(--c-silver-100);
+}
+.sm { height: 34px; }
+.btn {
+  width: 44px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--c-silver-300);
+  transition: color var(--d-fast) var(--e-out), background-color var(--d-fast) var(--e-out);
+}
+.sm .btn { width: 32px; }
+.btn:hover:not(:disabled) { color: var(--c-silver-100); background: var(--c-moon-dim); }
+.btn:disabled { opacity: 0.3; cursor: default; }
+.btn:focus-visible { outline-offset: -2px; box-shadow: none; }
+.value {
+  min-width: 1.6em;
+  text-align: center;
+  font-feature-settings: 'tnum' 1;
+  font-size: var(--t-small);
+  letter-spacing: 0.04em;
+}

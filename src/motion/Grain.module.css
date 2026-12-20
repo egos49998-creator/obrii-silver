@@ -1,0 +1,33 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.055;
+}
+.layer {
+  position: absolute;
+  top: -256px;
+  left: -256px;
+  width: calc(100% + 512px);
+  height: calc(100% + 512px);
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  animation: grain 0.9s steps(1) infinite;
+  will-change: transform;
+}
+@keyframes grain {
+  0% { transform: translate3d(0, 0, 0); }
+  11% { transform: translate3d(-97px, 61px, 0); }
+  22% { transform: translate3d(143px, -38px, 0); }
+  33% { transform: translate3d(-31px, -177px, 0); }
+  44% { transform: translate3d(201px, 119px, 0); }
+  55% { transform: translate3d(-163px, 23px, 0); }
+  66% { transform: translate3d(57px, 211px, 0); }
+  77% { transform: translate3d(-219px, -131px, 0); }
+  88% { transform: translate3d(113px, -89px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer { animation: none; }
+}

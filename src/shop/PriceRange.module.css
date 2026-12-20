@@ -1,0 +1,58 @@
+.root { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
+.values { font-size: var(--t-small); display: inline-flex; gap: var(--s-2); white-space: nowrap; }
+.dash { color: var(--c-silver-700); }
+.track { position: relative; height: 28px; }
+.rail, .fill {
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.rail { left: 0; right: 0; background: var(--c-line-strong); }
+.fill {
+  left: var(--lo);
+  right: calc(100% - var(--hi));
+  background: linear-gradient(90deg, var(--c-silver-500), var(--c-silver-100), var(--c-silver-500));
+  height: 2px;
+}
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: none;
+}
+.input::-webkit-slider-runnable-track { background: none; height: 28px; }
+.input::-moz-range-track { background: none; }
+.input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--c-silver-100), var(--c-silver-500));
+  border: 4px solid var(--c-night);
+  box-shadow: 0 0 0 1px var(--c-silver-300);
+  cursor: grab;
+  transition: box-shadow var(--d-fast) var(--e-out), transform var(--d-fast) var(--e-out);
+}
+.input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--c-silver-100), var(--c-silver-500));
+  border: 4px solid var(--c-night);
+  box-shadow: 0 0 0 1px var(--c-silver-300);
+  cursor: grab;
+}
+.input:hover::-webkit-slider-thumb { transform: scale(1.15); box-shadow: 0 0 0 1px var(--c-moon), 0 0 14px var(--c-moon-dim); }
+.input:focus-visible { outline: none; box-shadow: none; }
+.input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--c-moon), 0 0 0 6px var(--c-moon-dim); }
+.input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px var(--c-moon), 0 0 0 6px var(--c-moon-dim); }

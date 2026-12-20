@@ -1,0 +1,75 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  padding: calc(var(--header-h) + var(--s-7)) var(--gutter) var(--s-8);
+  overflow: hidden;
+}
+.dust { position: absolute; inset: 0; }
+.moon {
+  position: absolute;
+  top: 14%;
+  right: 12%;
+  width: clamp(9rem, 22vw, 22rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 34%, var(--c-silver-100) 0%, var(--c-silver-300) 22%, var(--c-silver-700) 60%, var(--c-graphite) 100%);
+  box-shadow: 0 0 120px var(--c-moon-dim);
+  opacity: 0.85;
+  animation: wane 14s var(--e-in-out) infinite alternate;
+}
+.moon::after {
+  content: '';
+  position: absolute;
+  inset: -2%;
+  border-radius: 50%;
+  background: var(--c-night);
+  transform: translateX(var(--shadow-x, 38%));
+  animation: eclipse 14s var(--e-in-out) infinite alternate;
+}
+.code {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -58%);
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: clamp(10rem, 42vw, 46rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--c-line-strong);
+  user-select: none;
+  pointer-events: none;
+}
+.copy { max-width: 44rem; }
+.title { margin: var(--s-4) 0 var(--s-4); font-size: var(--t-h1); line-height: 0.92; }
+.text { font-size: var(--t-lead); color: var(--c-silver-500); max-width: 26ch; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+  font-size: var(--t-micro);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--c-silver-100);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--c-line-strong);
+}
+.back svg { transition: transform var(--d-base) var(--e-out); }
+.back:hover svg { transform: translateX(-6px); }
+
+@keyframes eclipse { from { transform: translateX(38%); } to { transform: translateX(78%); } }
+@keyframes wane { from { opacity: 0.55; } to { opacity: 0.9; } }
+
+@media (max-width: 820px) {
+  .code { font-size: 58vw; top: 40%; }
+  .moon { top: 16%; right: 8%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moon, .moon::after { animation: none; }
+}

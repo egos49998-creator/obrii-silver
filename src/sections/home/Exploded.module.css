@@ -1,0 +1,138 @@
+.exploded {
+  position: relative;
+  height: 360vh;
+  background:
+    radial-gradient(50% 30% at 50% 50%, color-mix(in srgb, var(--c-moon) 5%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--c-night) 0%, var(--c-night-2) 50%, var(--c-night) 100%);
+}
+
+/* Sticky creates a stacking context: lift the whole stage above the canvas.
+   Its background stays transparent, so the ring (canvas) shows through and labels draw on top. */
+.stage {
+  --p: 0;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-over);
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+}
+
+.head {
+  position: absolute;
+  bottom: var(--s-6);
+  left: var(--gutter);
+  z-index: 1;
+}
+.idx { font-family: var(--f-serif); font-style: italic; letter-spacing: 0.05em; text-transform: none; font-size: var(--t-small); color: var(--c-silver-700); margin-right: var(--s-2); }
+.title {
+  margin-top: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--t-h1);
+  line-height: 0.86;
+}
+.title em { font-style: italic; padding-left: 1.2em; color: var(--c-silver-300); }
+
+.ringBox { position: absolute; inset: 0; }
+.ring { position: absolute; inset: 8% 18%; width: auto !important; height: auto !important; }
+
+.labels { position: absolute; inset: 8% 18%; pointer-events: none; }
+.label {
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: var(--fx);
+  top: var(--fy);
+}
+.label:nth-child(1) { --fx: 38%; --fy: 22%; }
+.label:nth-child(2) { --fx: 62%; --fy: 40%; }
+.label:nth-child(3) { --fx: 38%; --fy: 58%; }
+.label:nth-child(4) { --fx: 62%; --fy: 76%; }
+.stage[data-attached] .label { left: 0; top: 0; }
+
+.dot {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-silver-100);
+  box-shadow: 0 0 0 4px var(--c-moon-dim), 0 0 16px var(--c-moon);
+  transform: scale(0);
+  transition: transform 0.6s var(--e-out);
+}
+.leader {
+  position: absolute;
+  top: 0;
+  width: var(--lead, clamp(4rem, 12vw, 12rem));
+  height: 1px;
+  background: linear-gradient(90deg, var(--c-silver-300), var(--c-line));
+  transform: scaleX(0);
+  transition: transform 0.9s var(--e-out);
+}
+.label[data-side='left'] .leader { right: 6px; transform-origin: right; background: linear-gradient(270deg, var(--c-silver-300), var(--c-line)); }
+.label[data-side='right'] .leader { left: 6px; transform-origin: left; }
+.copy {
+  position: absolute;
+  top: 0;
+  width: clamp(13rem, 18vw, 19rem);
+  transform: translateY(calc(-50% + var(--dy, 0px)));
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 0.7s ease, filter 0.9s var(--e-out), translate 0.9s var(--e-out);
+  translate: 0 14px;
+}
+.label[data-side='left'] .copy { right: calc(var(--lead, clamp(4rem, 12vw, 12rem)) + 1.25rem); text-align: right; }
+.label[data-side='right'] .copy { left: calc(var(--lead, clamp(4rem, 12vw, 12rem)) + 1.25rem); }
+.label[data-on] .dot { transform: scale(1); }
+.label[data-on] .leader { transform: scaleX(1); transition-delay: 0.08s; }
+.label[data-on] .copy { opacity: 1; filter: blur(0); translate: 0 0; transition-delay: 0.2s; }
+
+.labelNum { font-family: var(--f-serif); font-style: italic; font-size: var(--t-small); color: var(--c-silver-500); }
+.labelTitle { font-size: var(--t-h3); line-height: 1; margin: var(--s-1) 0 var(--s-2); }
+.labelText { font-size: var(--t-small); color: var(--c-silver-500); line-height: 1.5; }
+
+.meter {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--s-6);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-3);
+}
+.meterTrack { position: relative; width: 1px; height: 22vh; background: var(--c-line); overflow: hidden; }
+.meterFill { position: absolute; inset: 0; background: var(--c-silver-100); transform-origin: top; transform: scaleY(0); }
+.hint { writing-mode: vertical-rl; transform: rotate(180deg); }
+
+@media (max-width: 820px) {
+  .exploded { height: 300vh; }
+  .head { top: calc(var(--header-h) + var(--s-3)); bottom: auto; }
+  .ring { inset: 22% 0 30% 0; }
+  .labels {
+    inset: auto var(--gutter) var(--s-5) var(--gutter);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4) var(--s-4);
+  }
+  .label { position: relative; left: auto; top: auto; width: auto; height: auto; opacity: 0.28; transition: opacity 0.6s ease; }
+  .label[data-on] { opacity: 1; }
+  .dot, .leader { display: none; }
+  .copy, .label[data-side='left'] .copy, .label[data-side='right'] .copy {
+    position: static;
+    width: auto;
+    transform: none;
+    text-align: left;
+    opacity: 1;
+    filter: none;
+    translate: none;
+  }
+  .labelTitle { font-size: 1.4rem; }
+  .labelText { font-size: 0.8rem; line-height: 1.4; }
+  .meter { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot, .leader, .copy, .label { transition: none !important; }
+}

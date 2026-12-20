@@ -1,0 +1,88 @@
+@import '@fontsource/cormorant-garamond/cyrillic-300.css';
+@import '@fontsource/cormorant-garamond/cyrillic-400.css';
+@import '@fontsource/cormorant-garamond/cyrillic-500.css';
+@import '@fontsource/cormorant-garamond/cyrillic-300-italic.css';
+@import '@fontsource/cormorant-garamond/cyrillic-400-italic.css';
+@import '@fontsource/cormorant-garamond/latin-300.css';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-300-italic.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+@import '@fontsource/manrope/cyrillic-300.css';
+@import '@fontsource/manrope/cyrillic-400.css';
+@import '@fontsource/manrope/cyrillic-500.css';
+@import '@fontsource/manrope/cyrillic-600.css';
+@import '@fontsource/manrope/latin-300.css';
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
+@import '@fontsource/manrope/latin-600.css';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html {
+  background: var(--c-night);
+  color: var(--c-silver-300);
+  font-family: var(--f-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  min-height: 100vh;
+  line-height: 1.6;
+  font-size: var(--t-body);
+  overflow-x: hidden;
+  background: var(--night-gradient) fixed, var(--c-night);
+}
+/* Hide native cursor only when the custom cursor is active (fine pointer) */
+html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+
+#root { position: relative; }
+/* NOTE: <main> must NOT create a stacking context, so content can sit above/below the shared canvas. */
+main { position: static; }
+
+h1, h2, h3, h4 { font-family: var(--f-serif); font-weight: 300; color: var(--c-silver-100); margin: 0; line-height: 0.95; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img, video, canvas, svg { display: block; max-width: 100%; }
+input, textarea, select { font: inherit; color: inherit; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+::selection { background: var(--c-moon); color: var(--c-night); }
+
+:focus { outline: none; }
+:focus-visible { outline: 1px solid var(--c-moon); outline-offset: 4px; box-shadow: 0 0 0 6px var(--c-moon-dim); }
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; top: -100px; left: var(--gutter); z-index: 2000; padding: var(--s-3) var(--s-4); background: var(--c-silver-100); color: var(--c-night); }
+.skip-link:focus { top: var(--s-3); }
+
+/* Utilities — shared vocabulary */
+.over { position: relative; z-index: var(--z-over); }
+.eyebrow { font-family: var(--f-sans); font-size: var(--t-micro); letter-spacing: 0.32em; text-transform: uppercase; color: var(--c-silver-500); font-weight: 500; }
+.serif { font-family: var(--f-serif); }
+.italic { font-style: italic; }
+.price { color: var(--c-candle); font-feature-settings: 'tnum' 1; letter-spacing: 0.02em; }
+
+/* Living silver text: gradient with a travelling highlight */
+.metal-text {
+  background: var(--metal-gradient);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: metal-sheen 7s var(--e-in-out) infinite;
+}
+@keyframes metal-sheen { 0% { background-position: 100% 0; } 100% { background-position: -150% 0; } }
+
+.hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--c-silver-300), transparent); border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .metal-text { animation: none; background-position: 40% 0; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

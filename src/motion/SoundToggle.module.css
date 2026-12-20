@@ -1,0 +1,72 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 40px;
+  min-width: 40px;
+  justify-content: center;
+  color: var(--c-silver-300);
+  transition: color var(--d-fast) linear;
+}
+.root:hover, .root[data-on='1'] { color: var(--c-silver-100); }
+.bars {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 14px;
+}
+.bars i {
+  display: block;
+  width: 1.25px;
+  height: 100%;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: 50% 50%;
+  transform: scaleY(var(--h, 0.5));
+  opacity: 0.7;
+  transition: transform 0.6s var(--e-out), opacity var(--d-fast) linear;
+}
+/* idle: a still, symmetric waveform crossed by a thin slash, so it reads as "sound off" rather than a row of dots */
+.bars i:nth-child(1), .bars i:nth-child(5) { --h: 0.3; }
+.bars i:nth-child(2), .bars i:nth-child(4) { --h: 0.62; }
+.bars i:nth-child(3) { --h: 0.95; }
+.bars::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  box-shadow: 0 0 0 1px var(--c-night);
+  transform: translate(-50%, -50%) rotate(-40deg) scaleX(1);
+  transition: transform 0.5s var(--e-out);
+}
+.root:hover .bars i { opacity: 1; }
+.root[data-on='1'] .bars::after { transform: translate(-50%, -50%) rotate(-40deg) scaleX(0); }
+.root[data-on='1'] .bars i {
+  opacity: 1;
+  transform-origin: 50% 50%;
+  animation: eq 1.1s ease-in-out infinite alternate;
+  box-shadow: 0 0 6px var(--c-moon-dim);
+}
+.root[data-on='1'] .bars i:nth-child(1) { animation-duration: 1.3s; animation-delay: -0.2s; }
+.root[data-on='1'] .bars i:nth-child(2) { animation-duration: 0.9s; animation-delay: -0.5s; }
+.root[data-on='1'] .bars i:nth-child(3) { animation-duration: 1.6s; animation-delay: -0.1s; }
+.root[data-on='1'] .bars i:nth-child(4) { animation-duration: 1.05s; animation-delay: -0.7s; }
+.root[data-on='1'] .bars i:nth-child(5) { animation-duration: 1.4s; animation-delay: -0.35s; }
+@keyframes eq {
+  0% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+  100% { transform: scaleY(0.45); }
+}
+.label {
+  font-size: var(--t-micro);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root[data-on='1'] .bars i { animation: none; transform: scaleY(var(--h, 0.5)); }
+}

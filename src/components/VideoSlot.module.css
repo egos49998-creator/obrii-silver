@@ -1,0 +1,15 @@
+/* No opacity/transform/z-index here: a 3D fallback (drei View) may live inside. */
+.slot { position: relative; overflow: hidden; }
+.fallback { position: absolute; inset: 0; }
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--d-cinema) var(--e-soft);
+}
+.above { z-index: var(--z-over); }
+.slot[data-playing] .video { opacity: 1; }

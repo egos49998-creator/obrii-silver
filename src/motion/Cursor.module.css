@@ -1,0 +1,99 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--d-fast) linear;
+}
+.root[data-visible='1'] { opacity: 1; }
+
+.ring,
+.dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.ring {
+  width: 0;
+  height: 0;
+  mix-blend-mode: difference;
+  --sw: 34px;
+  --sh: 34px;
+}
+.shape {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--sw);
+  height: var(--sh);
+  margin-left: calc(var(--sw) / -2);
+  margin-top: calc(var(--sh) / -2);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--c-silver-300) 70%, transparent);
+  background: transparent;
+  transition:
+    width 0.5s var(--e-out),
+    height 0.5s var(--e-out),
+    margin 0.5s var(--e-out),
+    background-color 0.35s var(--e-out),
+    border-color 0.35s var(--e-out),
+    opacity 0.3s linear;
+}
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) translateY(6px);
+  font-family: var(--f-sans);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-left: 0.22em;
+  color: var(--c-night);
+  opacity: 0;
+  transition: opacity 0.25s linear, transform 0.5s var(--e-out);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-silver-100);
+  box-shadow: 0 0 6px 1px var(--c-moon), 0 0 18px 4px var(--c-moon-dim);
+  transition: opacity 0.25s linear, width 0.3s var(--e-out), height 0.3s var(--e-out);
+}
+
+/* hover on links / buttons */
+.root[data-state='hover'] .ring { --sw: 62px; --sh: 62px; }
+.root[data-state='hover'] .shape {
+  border-color: var(--c-moon);
+  background-color: var(--c-moon-dim);
+}
+.root[data-state='hover'] .dot { width: 4px; height: 4px; }
+
+/* labelled pill */
+.root[data-state='label'] .ring { mix-blend-mode: normal; --sw: var(--pill-w, 96px); --sh: 46px; }
+.root[data-state='label'] .shape {
+  --sw: var(--pill-w, 96px);
+  background-color: var(--c-silver-100);
+  border-color: var(--c-silver-100);
+  box-shadow: 0 0 30px 0 var(--c-moon-dim);
+}
+.root[data-state='label'] .label { opacity: 1; transform: translate(-50%, -50%); transition-delay: 0.08s; }
+.root[data-state='label'] .dot { opacity: 0; }
+
+/* text fields: native caret only */
+.root[data-state='text'] .shape,
+.root[data-state='text'] .dot { opacity: 0; }
+
+.root[data-down='1'] .ring { --sw: 26px; --sh: 26px; }
+.root[data-down='1'][data-state='hover'] .ring { --sw: 48px; --sh: 48px; }
+.root[data-down='1'][data-state='label'] .ring { --sh: 40px; }
+
+/* native caret / pointer back inside text fields */
+:global(html.has-custom-cursor) :is(input, textarea, [contenteditable='true']) { cursor: text !important; }

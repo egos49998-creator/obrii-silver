@@ -1,0 +1,91 @@
+import type { Dict } from '../types'
+
+// Owned by the content agent. `*word*` inside manifesto marks an italic accent word.
+const home: Dict = {
+  hero: {
+    facts: { a: 'Silver 925', b: 'Kyiv', c: 'Made by hand' },
+    note: 'The Night Works collection',
+    year: 'MMXXVI',
+    aria: 'OBRII — silver that holds the light',
+  },
+  manifesto: {
+    eyebrow: 'Manifesto',
+    text: 'We do not chase the shine. We wait for silver to find the light *on its own* — in the dark, on skin, at the edge of night and *morning*.',
+    sign: 'A workshop in Podil, since 2019',
+  },
+  collection: {
+    eyebrow: 'Collection · 08',
+    title1: 'Night',
+    title2: 'works',
+    lead: 'Eight pieces made after sunset. Hover — the metal answers to motion.',
+    hint: 'Scroll through',
+    all: 'All pieces',
+    allSub: '12 objects in the catalogue',
+    of: 'of',
+  },
+  craft: {
+    eyebrow: 'Craft',
+    line1: 'Every piece is',
+    line2: '14 hours',
+    line3: 'of handwork',
+    facts: {
+      a: { num: '14', unit: 'hrs', text: 'from ingot to mirror. We don’t count them — we just don’t hurry.' },
+      b: { num: '925', unit: 'hallmark', text: 'Stamped by hand on the inside, where only the owner will ever see it.' },
+      c: { num: '3', unit: 'tools', text: 'A graver, a hammer and fire. Everything else is patience.' },
+    },
+    quote: 'Silver remembers every touch. So we only touch it when we know why.',
+  },
+  exploded: {
+    eyebrow: 'Anatomy of a ring',
+    title1: 'What holds',
+    title2: 'the light',
+    hint: 'Scroll to take it apart',
+    parts: {
+      metal: { t: 'Metal', d: 'An ingot of 925 silver, rolled and bent by hand.' },
+      engraving: { t: 'Engraving', d: 'One line with a graver. No second attempt.' },
+      polish: { t: 'Polish', d: 'Three hours, seven compounds — and metal turns to mirror.' },
+      hallmark: { t: 'Hallmark 925', d: 'A stamp inside: a promise only the owner sees.' },
+    },
+  },
+  marquee: { a: 'Silver', b: 'Night', c: 'Handmade', d: 'Light', e: 'Hush', f: 'Metal' },
+  lookbook: {
+    eyebrow: 'Lookbook · Winter 2026',
+    title1: 'Light',
+    title2: 'on skin',
+    lead: 'Shot in the workshop and on night-time Podil. No retouching — only streetlamps and the moon.',
+    captions: {
+      1: 'Obrii · ring',
+      2: 'Crescent · pendant',
+      3: 'Orbit · earrings',
+      4: 'Midnight · chain',
+      5: 'Tide · cuff',
+      6: 'The workshop, 02:14',
+    },
+    cta: 'More night on Instagram',
+    handle: '@obrii.silver',
+  },
+  footer: {
+    eyebrow: 'Letters by moonlight',
+    title: 'One letter every full moon',
+    text: 'A new collection, one story from the workshop, and no noise.',
+    placeholder: 'Your email',
+    submit: 'Subscribe',
+    invalid: 'Looks like a typo crept into the address',
+    success: 'Noted. The first letter arrives with the full moon.',
+    again: 'Change address',
+    workshop: 'Workshop',
+    address: '11 Andriivskyi Descent, Kyiv',
+    hours: 'Mon–Sat · 12:00–20:00, by appointment',
+    write: 'Write to us',
+    socials: 'Socials',
+    legal: { privacy: 'Privacy', terms: 'Terms', shipping: 'Shipping & returns' },
+    rights: '© 2026 OBRII. Silver made by hand in Kyiv.',
+    top: 'Back to top',
+    demo: 'Demo project. The shop accepts no real orders.',
+  },
+  notFound: {
+    code: '404',
+    eyebrow: 'Page not found',
+  },
+}
+export default home

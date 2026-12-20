@@ -1,0 +1,76 @@
+/* ОБРІЙ — design tokens. Single source of truth. */
+:root {
+  /* Night */
+  --c-night: #0b0a0c;
+  --c-night-2: #100f12;
+  --c-graphite: #16151a;
+  --c-graphite-2: #1f1e24;
+  --c-line: rgba(244, 244, 246, 0.12);
+  --c-line-strong: rgba(244, 244, 246, 0.24);
+
+  /* Metal */
+  --c-silver-100: #f4f4f6;
+  --c-silver-300: #b9bcc4;
+  --c-silver-500: #8a8e99;
+  --c-silver-700: #5e6270;
+  --c-ash: #3a3a42; /* unlit text (manifesto) */
+
+  /* Accents */
+  --c-moon: #bfd4ff;      /* glow, hover, active */
+  --c-moon-dim: rgba(191, 212, 255, 0.18);
+  --c-candle: #e8b27a;    /* prices, add-to-cart. Use sparingly. */
+  --c-candle-dim: rgba(232, 178, 122, 0.16);
+  --c-error: #e89a8a;
+
+  --metal-gradient: linear-gradient(100deg, #5e6270 0%, #b9bcc4 22%, #f4f4f6 38%, #b9bcc4 52%, #5e6270 70%, #b9bcc4 88%, #f4f4f6 100%);
+  --night-gradient: radial-gradient(120% 80% at 50% 0%, #16151a 0%, #0b0a0c 60%);
+
+  /* Type */
+  --f-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --f-sans: 'Manrope', system-ui, sans-serif;
+
+  --t-giant: clamp(5rem, 13vw, 16rem);     /* hero / footer words */
+  --t-display: clamp(3.2rem, 9vw, 10rem);
+  --t-h1: clamp(2.6rem, 6vw, 6.5rem);
+  --t-h2: clamp(2rem, 4.2vw, 4.4rem);
+  --t-h3: clamp(1.4rem, 2.2vw, 2.2rem);
+  --t-lead: clamp(1.15rem, 1.6vw, 1.6rem);
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-micro: 0.6875rem; /* eyebrows, letter-spaced caps */
+
+  /* Space — intentionally non-uniform rhythm */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.875rem;
+  --s-4: 1.25rem;
+  --s-5: 2rem;
+  --s-6: 3.25rem;
+  --s-7: 5.5rem;
+  --s-8: 8.5rem;
+  --s-9: 13rem;
+  --gutter: clamp(1.25rem, 3.2vw, 3.5rem);
+
+  /* Motion */
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);       /* expo-ish out */
+  --e-in-out: cubic-bezier(0.76, 0, 0.24, 1);    /* curtains */
+  --e-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --d-fast: 0.25s;
+  --d-base: 0.6s;
+  --d-slow: 1.2s;
+  --d-cinema: 1.8s;
+
+  /* Layers. Shared WebGL canvas sits at --z-canvas above normal page flow.
+     Anything that must render IN FRONT of 3D needs position:relative + z-index: var(--z-over). */
+  --z-canvas: 5;
+  --z-over: 6;
+  --z-header: 50;
+  --z-drawer: 80;
+  --z-transition: 900;
+  --z-preloader: 1000;
+  --z-cursor: 1100;
+  --z-grain: 1200;
+
+  --radius: 2px;
+  --header-h: 76px;
+}
